@@ -1,0 +1,4 @@
+@import url('/css/login.css');
+.auth-card { width: min(520px, 100%); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+@media (max-width: 480px) { .row { grid-template-columns: 1fr; } }

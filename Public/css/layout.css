@@ -1,0 +1,106 @@
+/* Shared page sizing and compact blue sidebar */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .8rem 2rem 1.2rem;
+  color: var(--muted);
+  font-size: .73rem;
+}
+
+.app-footer nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.app-footer a { color: var(--muted); text-decoration: none; }
+.app-footer a:hover { color: var(--active); text-decoration: underline; }
+
+@media (min-width: 801px) {
+  body {
+    font-size: 14px;
+  }
+
+  .sidebar {
+    width: 210px;
+  }
+
+  .content {
+    width: calc(100% - 210px);
+    margin-left: 210px;
+  }
+
+  .brand-name {
+    font-size: .9rem;
+  }
+
+  .brand-name small {
+    font-size: .62rem;
+  }
+
+  .nav-heading {
+    font-size: .62rem;
+  }
+
+  .nav-item {
+    font-size: .82rem;
+  }
+
+  .nav-icon {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+
+  .page h1,
+  .dashboard-page h1,
+  .inventory-header h1,
+  .announcement-header h1,
+  .borrowing-header h1,
+  .my-borrowings-header h1,
+  .catalog-header h1 {
+    font-size: 1.65rem;
+  }
+
+  .page h2,
+  .dashboard-page h2,
+  .inventory-header h2,
+  .announcement-header h2,
+  .borrowing-header h2,
+  .my-borrowings-header h2,
+  .catalog-header h2 {
+    font-size: 1.05rem;
+  }
+
+  .page {
+    font-size: .875rem;
+  }
+
+  .page p,
+  .page td,
+  .page th,
+  .page label,
+  .page input,
+  .page select,
+  .page textarea,
+  .page button,
+  .page a {
+    font-size: inherit;
+  }
+
+  .table {
+    font-size: .82rem;
+  }
+
+  .badge,
+  .stat small,
+  .crumb,
+  .muted {
+    font-size: .72rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: .8rem 1rem 1.2rem;
+  }
+}

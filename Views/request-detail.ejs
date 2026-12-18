@@ -1,0 +1,54 @@
+<%- include('partials/head', { title: title, styles: ['/css/borrowing-requests.css'] }) %>
+<p class="crumb"><a href="/borrowing/requests">Borrowing Requests</a> &gt; <%= b.code %></p>
+<h1>Request Details</h1>
+<p><strong><%= b.code %></strong> <span class="request-status request-status--<%= b.status2 %>"><%= b.status2.replace(/-/g, ' ') %></span></p>
+
+<section class="card">
+  <h2>Requester Information</h2>
+  <dl class="detail">
+    <dt>Borrower Name</dt><dd><%= b.borrower %></dd>
+    <dt>School ID</dt><dd><%= b.schoolId %></dd>
+    <dt>Department / Course</dt><dd><%= b.course %></dd>
+    <dt>Equipment</dt><dd><%= b.equipment %> × <%= b.quantity %></dd>
+    <dt>Date Needed</dt><dd><%= b.dateNeeded %></dd>
+    <dt>Return Date</dt><dd><%= b.returnDate %></dd>
+    <dt>Purpose</dt><dd><%= b.purpose %></dd>
+  </dl>
+  <p><span class="badge <%= b.item.available >= b.quantity ? 'badge-approved' : 'badge-overdue' %>">Item Availability</span>
+    <%= b.item.available %> of <%= b.item.total %> available in stock</p>
+
+  <section class="request-custody" aria-labelledby="request-custody-title">
+    <h3 id="request-custody-title">Handover &amp; return confirmations</h3>
+    <ol>
+      <li><span>Admin recorded handover</span><strong><%= b.handoverAt ? b.handoverAt.slice(0, 16).replace('T', ' ') + ' · ' + b.handoverByName : 'Not recorded' %></strong></li>
+      <li><span>Requester confirmed receipt</span><strong><%= b.receivedAt ? b.receivedAt.slice(0, 16).replace('T', ' ') + ' · ' + b.receivedByName : 'Not confirmed' %></strong></li>
+      <li><span>Requester reported return</span><strong><%= b.returnReportedAt ? b.returnReportedAt.slice(0, 16).replace('T', ' ') + ' · ' + b.returnReportedByName : 'Not reported' %></strong></li>
+      <li><span>Admin confirmed return</span><strong><%= b.returnConfirmedAt ? b.returnConfirmedAt.slice(0, 16).replace('T', ' ') + ' · ' + b.returnConfirmedByName : 'Not confirmed' %></strong></li>
+    </ol>
+  </section>
+
+  <% if (b.status === 'approved' && b.handoverRequired === true && !b.handoverAt) { %>
+    <form method="post" action="/borrowing/requests/<%= b.id %>/handover" class="request-handover-form" onsubmit="return confirm('Record that this equipment has been handed to the requester?');">
+      <button class="btn btn-primary" type="submit">Confirm handover to requester</button>
+    </form>
+  <% } %>
+  <% if (b.status === 'approved' && b.returnReportedAt) { %>
+    <form method="post" action="/borrowing/requests/<%= b.id %>/confirm-return" class="request-return-form" onsubmit="return confirm('Confirm physical receipt of this returned equipment? Stock will be made available again.');">
+      <button class="btn btn-primary" type="submit">Confirm physical return</button>
+    </form>
+  <% } %>
+
+  <% if (b.status === 'pending') { %>
+    <form method="post" action="/borrowing/requests/<%= b.id %>/decision">
+      <label for="comment">Admin Comments</label>
+      <textarea id="comment" name="comment" rows="3" placeholder="Add your comments (optional)..."></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" name="decision" value="approve" type="submit">Approve Request</button>
+        <button class="btn btn-danger" name="decision" value="reject" type="submit">Reject Request</button>
+      </div>
+    </form>
+  <% } else if (b.adminComment) { %>
+    <p><strong>Admin comment:</strong> <%= b.adminComment %></p>
+  <% } %>
+</section>
+<%- include('partials/foot') %>
